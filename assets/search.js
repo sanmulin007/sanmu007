@@ -18,7 +18,7 @@
     if(!q){render([],q);return;}
     function run(){
       var hits=index.filter(function(a){
-        return (a.title+' '+a.category+' '+a.summary).toLowerCase().indexOf(q)!==-1;
+        return (a.title+' '+a.category+' '+(a.tags||[]).join(' ')+' '+a.summary).toLowerCase().indexOf(q)!==-1;
       });
       render(hits,q);
     }
