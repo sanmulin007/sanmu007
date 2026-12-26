@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sanmu007.pages.dev/sitemap.xml

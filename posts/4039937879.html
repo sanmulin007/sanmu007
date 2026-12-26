@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOLE 檔案｜宏勳老師物流天地</title>
+<meta name="description" content="此篇為密碼保護文章，未備份內文，需作者提供密碼或登入後台匯出。">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<h1><a href="../index.html">宏勳老師物流天地</a></h1>
+<p>物流、電子商務、供應鏈與科技趨勢的教學與觀察筆記。</p>
+<nav class="main">
+<a href="../index.html">首頁</a>
+<a href="../archive.html">全部文章</a>
+<a href="../categories/%E5%80%89%E5%84%B2%E8%88%87%E9%85%8D%E9%80%81%E5%AF%A6%E5%8B%99.html">倉儲與配送實務</a>
+<a href="../categories/%E8%B6%A8%E5%8B%A2%E8%88%87%E7%94%A2%E6%A5%AD%E8%A7%80%E5%AF%9F.html">趨勢與產業觀察</a>
+<a href="../categories/%E9%9B%BB%E5%95%86%E8%88%87%E9%9B%B6%E5%94%AE%E6%B5%81%E9%80%9A.html">電商與零售流通</a>
+<a href="../categories/AI%20%E8%88%87%E6%99%BA%E6%85%A7%E7%89%A9%E6%B5%81.html">AI 與智慧物流</a>
+<a href="../categories/%E7%94%9F%E6%B4%BB%E9%9A%A8%E7%AD%86%E8%88%87%E6%8A%95%E8%B3%87.html">生活隨筆與投資</a>
+<a href="../categories/%E5%B0%B1%E6%A5%AD%E8%88%87%E8%81%B7%E6%B6%AF.html">就業與職涯</a>
+<a href="../categories/%E4%BE%9B%E6%87%89%E9%8F%88%E8%88%87%E6%8E%A1%E8%B3%BC.html">供應鏈與採購</a>
+<a href="../categories/%E6%95%99%E5%AD%B8%E8%88%87%E8%AD%89%E7%85%A7%E8%B3%87%E6%BA%90.html">教學與證照資源</a>
+<a href="../about.html">關於宏勳老師</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<article>
+<h2>SOLE 檔案</h2>
+<div class="meta">2013-11-18｜分類：<a href="../categories/%E6%95%99%E5%AD%B8%E8%88%87%E8%AD%89%E7%85%A7%E8%B3%87%E6%BA%90.html">教學與證照資源</a>｜年份：<a href="../years/2013.html">2013</a></div>
+<!-- encrypted-post:start -->
+<div class="notice" id="locked-box">
+<strong>此篇為密碼保護文章。</strong>
+<form id="unlock-form" style="margin-top:.6em">
+<label>請輸入文章密碼：<input type="password" id="unlock-password" autocomplete="off" required></label>
+<button type="submit">開啟</button>
+<span id="unlock-error" role="alert" style="color:#b00020"></span>
+</form>
+</div>
+<div id="unlocked-content" hidden></div>
+<script>
+const ENC = {"v":1,"kdf":"PBKDF2-SHA256","iterations":310000,"salt":"5J7qKuTleawfKgLIGdIKhQ==","iv":"YsNbT4sdekXsYkaW","data":"eMq1QlpCgFI6Ce2GXpfWHJ51OhDcZYQGkgNHmre+57cbunnP0fzdjjwu32xRhVDWtjSG+wvVw2CvS+nA2rpZc3a51BUpxfQS3FLNHpLbOcFolUmza1JVKEms+U2jMyY8cHLbA2+7/c6c7cQtw+IMkG6mWuhJPO8zC6PKCnbwrlklv0EAnTKxR/d4QRomd8ndNBo+EgAMk16dcAT/M1U7DFvDWC6DciOLPj+YtymWOLOg7hpQUP7yO8JxbpXTuEvLoeV8v7cJ2LXyqx8WGs26ZEHFUIRIB+uaBdSTlhgjNn1398F3Z1EX5Cu2GO7M3DvkkJ5sHWhGqJzkocbnSu4oIZX9qJzYGO+f9/VPIEEFyDS2woZ4/f8Z8kVWl+Fc2dRmy8M9NwA+SeV4WU7f7qZh6wPsPfKihVNA/ONEadHqfJU5DUo6QmaCu9A3yWHac+EKIDiD1txZ9FZMhX725inRZER3AjVka5UzYJpOfhYcHo9lW8a8+wCvEr9QyCuvSWL5Pmx2woMLL+OZncxIa7+NPE4lHhVgNgxM8kZrvuP3qf8YO9vIhJGVF8LouFRYEZc0dMXoYZC0kVGxDe+y2v8ZteKBKV9P81iNgLXE3BbZ9UH31DAbB2RoCgJlPIo="};
+document.getElementById('unlock-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = document.getElementById('unlock-error');
+  err.textContent = '';
+  try {
+    const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+    const baseKey = await crypto.subtle.importKey('raw',
+      new TextEncoder().encode(document.getElementById('unlock-password').value),
+      'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: b64(ENC.salt), iterations: ENC.iterations, hash: 'SHA-256' },
+      baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(ENC.iv) }, key, b64(ENC.data));
+    const box = document.getElementById('unlocked-content');
+    box.innerHTML = new TextDecoder().decode(plain);
+    box.hidden = false;
+    document.getElementById('locked-box').hidden = true;
+  } catch (_) {
+    err.textContent = '密碼不正確，請再試一次。';
+  }
+});
+</script>
+<!-- encrypted-post:end -->
+<hr>
+
+<div class="pager"><span>← 上一篇（較新）：<a href="4039953711.html">張忠謀：大學生要做的11件事</a></span><span>下一篇（較舊）：<a href="4039757903.html">淘寶下單、全家取貨！淘寶攜手全家推跨境店取</a> →</span></div>
+<hr>
+<div id="disqus_thread"></div>
+<script>
+var disqus_config = function () {
+this.page.url = "https://sanmu007.pages.dev/posts/4039937879.html";
+this.page.identifier = "4039937879";
+};
+(function() {
+var d = document, sc = d.createElement('script');
+sc.src = 'https://sanmu007.disqus.com/embed.js';
+sc.setAttribute('data-timestamp', +new Date());
+(d.head || d.body).appendChild(sc);
+})();
+</script>
+<noscript>請啟用 JavaScript 以檢視 <a href="https://disqus.com/?ref_noscript">Disqus 留言</a>。</noscript>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>宏勳老師物流天地・轉貼文章均保留原始來源標示。</p>
+</div></footer>
+</body>
+</html>

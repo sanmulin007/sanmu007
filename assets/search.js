@@ -1,0 +1,29 @@
+(function(){
+  var input=document.getElementById('search-input');
+  var box=document.getElementById('search-results');
+  if(!input||!box)return;
+  var index=null;
+  function esc(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function render(list,q){
+    if(!q){box.innerHTML='';return;}
+    if(!list.length){box.innerHTML='<p>找不到符合「'+esc(q)+'」的文章。</p>';return;}
+    var h='<p>找到 '+list.length+' 篇（最多顯示 50 篇）：</p><ul class="posts">';
+    list.slice(0,50).forEach(function(a){
+      h+='<li><a href="'+esc(a.url)+'">'+esc(a.title)+'</a><span class="meta">'+esc(a.date)+'｜'+esc(a.category)+'</span></li>';
+    });
+    box.innerHTML=h+'</ul>';
+  }
+  input.addEventListener('input',function(){
+    var q=input.value.trim().toLowerCase();
+    if(!q){render([],q);return;}
+    function run(){
+      var hits=index.filter(function(a){
+        return (a.title+' '+a.category+' '+a.summary).toLowerCase().indexOf(q)!==-1;
+      });
+      render(hits,q);
+    }
+    if(index){run();return;}
+    fetch('search-index.json').then(function(r){return r.json();}).then(function(d){index=d;run();})
+      .catch(function(){box.innerHTML='<p>搜尋索引載入失敗，請改用分類或年份瀏覽。</p>';});
+  });
+})();
