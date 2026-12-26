@@ -2,7 +2,7 @@ name: unzip-site
 on:
   push:
     paths:
-      - 'sanmu007-free-site-20261226.zip'
+      - '*.zip'
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,8 +14,10 @@ jobs:
       - name: Extract website
         run: |
           set -e
+          ZIP=$(ls -1 *.zip | head -n 1)
+          echo "Zip: $ZIP"
           mkdir -p /tmp/site
-          unzip -q -o sanmu007-free-site-20261226.zip -d /tmp/site
+          unzip -q -o "$ZIP" -d /tmp/site
           SRC=/tmp/site
           if [ ! -f /tmp/site/index.html ]; then
             INNER=$(find /tmp/site -maxdepth 3 -name index.html | head -n 1)
@@ -23,8 +25,7 @@ jobs:
           fi
           echo "Source: $SRC"
           cp -a "$SRC"/. .
-          rm -f sanmu007-free-site-20261226.zip
-          ls -la
+          rm -f *.zip
           test -f index.html
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
