@@ -10,9 +10,10 @@ header.site h1{margin:0;font-size:1.7rem}
 header.site h1 a{color:#fff}
 header.site p{margin:6px 0 0;color:rgba(255,255,255,.85)}
 nav.main{background:#e6f4f1}
-nav.main .wrap{display:flex;gap:14px;flex-wrap:nowrap;font-size:.85rem;white-space:nowrap;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.main .wrap{display:flex;gap:6px;flex-wrap:nowrap;font-size:.82rem;white-space:nowrap;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 nav.main .wrap::-webkit-scrollbar{display:none}
-nav.main a{flex:0 0 auto;white-space:nowrap;color:#0f766e}
+nav.main a{flex:0 0 auto;white-space:nowrap;color:#fff;background:linear-gradient(180deg,#14957f,#0f766e);border-radius:999px;padding:5px 11px;font-weight:600;box-shadow:0 1px 3px rgba(15,118,110,.35);transition:background .15s,transform .15s}
+nav.main a:hover{background:linear-gradient(180deg,#0f766e,#0b5a53);text-decoration:none;transform:translateY(-1px)}
 .tickerbar{background:var(--bg);border-bottom:1px solid var(--border)}
 .ticker{min-height:46px}
 .adslot{margin:14px 0;text-align:center}
@@ -23,10 +24,6 @@ main .wrap.single{max-width:860px}
 aside.side h2.section{font-size:1.02rem;margin:26px 0 10px}
 aside.side h2.section:first-child{margin-top:0}
 aside.side .tag{font-size:.82rem;padding:1px 10px;margin:0 4px 6px 0}
-ul.catlist{list-style:none;margin:0;padding:0}
-ul.catlist li{border-bottom:1px solid var(--border)}
-ul.catlist a{display:flex;justify-content:space-between;align-items:center;padding:7px 2px}
-ul.catlist .n{color:var(--muted);font-size:.85rem}
 .tagcloud{display:flex;flex-wrap:wrap;gap:6px}
 aside.side .tagcloud .tag{margin:0}
 aside.side .searchbox{padding:10px 12px;font-size:.95rem}
@@ -48,4 +45,4 @@ code{background:var(--card);padding:1px 5px;border-radius:4px}
 footer.site{border-top:1px solid var(--border);color:var(--muted);font-size:.88rem}
 footer.site .wrap{padding-top:18px;padding-bottom:28px}
 @media(max-width:860px){main .wrap.layout{grid-template-columns:minmax(0,1fr)}aside.side{margin-top:8px}}
-@media(max-width:640px){header.site h1{font-size:1.35rem}nav.main .wrap{font-size:.78rem;gap:11px}ul.posts .meta{display:block;margin-left:0}article img{max-width:90%}}
+@media(max-width:640px){header.site h1{font-size:1.35rem}nav.main .wrap{font-size:.76rem;gap:5px}nav.main a{padding:4px 9px}ul.posts .meta{display:block;margin-left:0}article img{max-width:90%}}
