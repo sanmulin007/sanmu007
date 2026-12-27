@@ -12,6 +12,9 @@ header.site p{margin:6px 0 0;color:var(--muted)}
 nav.main{margin-top:14px;display:flex;gap:8px 8px;flex-wrap:nowrap;font-size:.79rem;white-space:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 nav.main::-webkit-scrollbar{display:none}
 nav.main a{flex:0 0 auto;white-space:nowrap}
+.ticker{margin-top:10px;min-height:46px}
+.adslot{margin:18px 0;text-align:center}
+.adslot img{max-width:100%;height:auto;border-radius:8px}
 main .wrap{padding-top:24px;padding-bottom:40px}
 h2.section{font-size:1.2rem;border-bottom:2px solid var(--accent);padding-bottom:6px;margin:32px 0 14px}
 ul.posts{list-style:none;margin:0;padding:0}
