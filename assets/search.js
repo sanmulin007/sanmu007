@@ -26,6 +26,6 @@
     }
     if(index){run();return;}
     fetch(indexUrl).then(function(r){return r.json();}).then(function(d){index=d;run();})
-      .catch(function(){box.innerHTML='<p>搜尋索引載入失敗，請改用分類或年份瀏覽。</p>';});
+      .catch(function(){box.innerHTML='<p>搜尋索引載入失敗，請改用分類瀏覽。</p>';});
   });
 })();

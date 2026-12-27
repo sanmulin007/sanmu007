@@ -23,6 +23,12 @@ main .wrap.single{max-width:860px}
 aside.side h2.section{font-size:1.02rem;margin:26px 0 10px}
 aside.side h2.section:first-child{margin-top:0}
 aside.side .tag{font-size:.82rem;padding:1px 10px;margin:0 4px 6px 0}
+ul.catlist{list-style:none;margin:0;padding:0}
+ul.catlist li{border-bottom:1px solid var(--border)}
+ul.catlist a{display:flex;justify-content:space-between;align-items:center;padding:7px 2px}
+ul.catlist .n{color:var(--muted);font-size:.85rem}
+.tagcloud{display:flex;flex-wrap:wrap;gap:6px}
+aside.side .tagcloud .tag{margin:0}
 aside.side .searchbox{padding:10px 12px;font-size:.95rem}
 h2.section{font-size:1.2rem;border-bottom:2px solid var(--accent);padding-bottom:6px;margin:32px 0 14px}
 ul.posts{list-style:none;margin:0;padding:0}
