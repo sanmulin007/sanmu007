@@ -16,8 +16,20 @@ nav.main a{flex:0 0 auto;white-space:nowrap;color:#fff;background:linear-gradien
 nav.main a:hover{background:linear-gradient(180deg,#0f766e,#0b5a53);text-decoration:none;transform:translateY(-1px)}
 .tickerbar{background:var(--bg);border-bottom:1px solid var(--border)}
 .ticker{min-height:46px}
-.adslot{margin:14px 0;text-align:center}
-.adslot img{width:100%;max-width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--border)}
+.adcarousel{position:relative;margin:14px 0;aspect-ratio:5/3}
+.adcarousel .adslide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.adcarousel .adslide.active{opacity:1;pointer-events:auto}
+.adcarousel img{width:100%;height:100%;object-fit:cover;display:block;border-radius:10px;border:1px solid var(--border)}
+ul.popular{list-style:none;margin:0;padding:0}
+ul.popular li{padding:7px 0;border-bottom:1px solid var(--border);font-size:.94rem}
+.sharebar{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.sharebar a{color:#fff;border-radius:8px;padding:7px 16px;font-weight:600;font-size:.92rem}
+.sharebar a:hover{text-decoration:none;opacity:.88}
+.sharebar .share-line{background:#06c755}
+.sharebar .share-fb{background:#1877f2}
+.related h2.section{margin-top:26px}
+#backtop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(180deg,#14957f,#0f766e);color:#fff;font-size:1.15rem;cursor:pointer;box-shadow:0 2px 8px rgba(15,118,110,.4);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+#backtop.show{opacity:1;pointer-events:auto}
 main .wrap{padding-top:24px;padding-bottom:40px}
 main .wrap.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}
 main .wrap.single{max-width:860px}
