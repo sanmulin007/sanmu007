@@ -27,6 +27,13 @@ aside.side .tag{font-size:.82rem;padding:1px 10px;margin:0 4px 6px 0}
 .tagcloud{display:flex;flex-wrap:wrap;gap:6px}
 aside.side .tagcloud .tag{margin:0}
 aside.side .searchbox{padding:10px 12px;font-size:.95rem}
+.subscribe p{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+.subscribe .rssbtn{display:block;text-align:center;color:#fff;background:linear-gradient(180deg,#14957f,#0f766e);border-radius:8px;padding:9px 12px;font-weight:600;box-shadow:0 1px 3px rgba(15,118,110,.35);margin-bottom:10px}
+.subscribe .rssbtn:hover{background:linear-gradient(180deg,#0f766e,#0b5a53);text-decoration:none}
+.subscribe form{display:flex;gap:6px}
+.subscribe input[type=email]{flex:1;min-width:0;padding:9px 10px;font-size:.92rem;border:1px solid var(--border);border-radius:8px}
+.subscribe button{flex:0 0 auto;color:#fff;background:linear-gradient(180deg,#14957f,#0f766e);border:0;border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;box-shadow:0 1px 3px rgba(15,118,110,.35)}
+.subscribe button:hover{background:linear-gradient(180deg,#0f766e,#0b5a53)}
 h2.section{font-size:1.2rem;border-bottom:2px solid var(--accent);padding-bottom:6px;margin:32px 0 14px}
 ul.posts{list-style:none;margin:0;padding:0}
 ul.posts li{padding:10px 0;border-bottom:1px solid var(--border)}
