@@ -1,1 +1,4 @@
-.DS_Store
+_build.py
+image-map.json
+__pycache__/
+*.zip
