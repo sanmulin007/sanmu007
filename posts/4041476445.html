@@ -55,7 +55,7 @@
 <main><div class="wrap layout">
 <div class="content">
 <article>
-<h2>超商飽和轉型 全家董座：變更大、賣更多</h2>
+<h2 data-date="2014-08-21">超商飽和轉型 全家董座：變更大、賣更多</h2>
 <div class="meta">2014-08-21｜分類：<a href="../categories/%E9%9B%BB%E5%95%86%E8%88%87%E9%9B%B6%E5%94%AE%E6%B5%81%E9%80%9A.html">電商與零售流通</a>｜年份：<a href="../years/2014.html">2014</a>｜標籤：<a class="tag" href="../tags/%E9%9B%B6%E5%94%AE%E9%80%9A%E8%B7%AF.html">零售通路</a> <a class="tag" href="../tags/AI%E8%88%87%E5%B7%A5%E4%BD%9C%E8%BD%89%E5%9E%8B.html">AI與工作轉型</a> <a class="tag" href="../tags/%E7%89%A9%E8%81%AF%E7%B6%B2%E8%88%87%E8%B3%87%E6%96%99.html">物聯網與資料</a></div>
 <p>台灣連鎖超商總量破萬家，發展近飽和，必須另謀出路。全家便利商店董事長潘進丁提出三帖解藥，認為國內超商下個十年的發展關鍵，須朝複合店、自有品牌和數位服務三管齊下，找到新出路。</p>
 <p>潘進丁日前赴台大管理學院演講時表示，國內超商已突破一萬店大關，分布密度為全球最高，顯示超商業態的生命周期達到卅年來的最高峰。他說，下一個十年，超商必須轉型才能生存。</p>
@@ -77,9 +77,9 @@
 </div>
 <div class="related"><h2 class="section">相關文章</h2>
 <ul class="posts">
-<li><a href="../posts/4041800585.html">全聯重塑平價品牌定位，啟動流通革命</a><span class="meta">2014-12-01｜電商與零售流通</span></li>
-<li><a href="../posts/4039644553.html">幫學歷燙金！桃航物流訓練救失業</a><span class="meta">2009-12-18｜就業與職涯</span></li>
-<li><a href="../posts/4039644289.html">Bosch公司采用 RFID技術優化制造過程和內部物流流程</a><span class="meta">2009-02-18｜智慧物流與AI</span></li>
+<li data-date="2014-12-01"><a href="../posts/4041800585.html">全聯重塑平價品牌定位，啟動流通革命</a><span class="meta">2014-12-01｜電商與零售流通</span></li>
+<li data-date="2009-12-18"><a href="../posts/4039644553.html">幫學歷燙金！桃航物流訓練救失業</a><span class="meta">2009-12-18｜就業與職涯</span></li>
+<li data-date="2009-02-18"><a href="../posts/4039644289.html">Bosch公司采用 RFID技術優化制造過程和內部物流流程</a><span class="meta">2009-02-18｜智慧物流與AI</span></li>
 </ul>
 </div>
 <hr>
@@ -121,11 +121,11 @@ s.setAttribute('data-timestamp', +new Date());
 
 <h2 class="section">熱門文章</h2>
 <ul class="popular">
-<li><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
-<li><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
-<li><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
-<li><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
-<li><a href="../posts/4041752954.html">人生只有三天</a></li>
+<li data-date="2026-12-27"><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
+<li data-date="2026-12-25"><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
+<li data-date="2026-12-23"><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
+<li data-date="2026-12-16"><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
+<li data-date="2014-11-13"><a href="../posts/4041752954.html">人生只有三天</a></li>
 </ul>
 <h2 class="section">依標籤瀏覽</h2>
 <div class="tagcloud"><a class="tag" href="../tags/%E5%85%A8%E7%90%83%E7%B6%93%E8%B2%BF.html">全球經貿</a>
@@ -162,6 +162,23 @@ s.setAttribute('data-timestamp', +new Date());
 (function(){var b=document.getElementById('backtop');
 window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>400);},{passive:true});
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+// 三天內新文章 NEW 徽章：依讀者當下日期判斷（含今天共三天，未來日期也算），過期自動消失
+window.__markNew=function(root){
+  var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  (root||document).querySelectorAll('[data-date]').forEach(function(el){
+    if(el.querySelector(':scope > .newbadge')||el.querySelector(':scope > a + .newbadge'))return;
+    var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(el.getAttribute('data-date')||'');
+    if(!m)return;
+    var d=new Date(+m[1],+m[2]-1,+m[3]);
+    var diff=Math.round((today-d)/86400000);
+    if(diff>2)return;
+    var badge=document.createElement('span');
+    badge.className='newbadge';badge.textContent='NEW';
+    var link=el.querySelector(':scope > a');
+    if(link&&el.tagName==='LI')link.after(badge);else el.appendChild(badge);
+  });
+};
+window.__markNew(document);
 </script>
 </body>
 </html>

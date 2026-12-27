@@ -55,7 +55,7 @@
 <main><div class="wrap layout">
 <div class="content">
 <article>
-<h2>送信也送暖...賀陳旦新點子：郵差加入長照</h2>
+<h2 data-date="2017-04-05">送信也送暖...賀陳旦新點子：郵差加入長照</h2>
 <div class="meta">2017-04-05｜分類：<a href="../categories/%E5%80%89%E5%84%B2%E9%85%8D%E9%80%81%E8%88%87%E4%BE%9B%E6%87%89%E9%8F%88.html">倉儲配送與供應鏈</a>｜年份：<a href="../years/2017.html">2017</a>｜標籤：<a class="tag" href="../tags/%E9%83%B5%E6%94%BF%E8%88%87%E9%95%B7%E7%85%A7.html">郵政與長照</a> <a class="tag" href="../tags/%E5%AE%85%E9%85%8D%E8%88%87%E6%9C%80%E5%BE%8C%E4%B8%80%E5%93%A9.html">宅配與最後一哩</a> <a class="tag" href="../tags/AI%E8%88%87%E5%B7%A5%E4%BD%9C%E8%BD%89%E5%9E%8B.html">AI與工作轉型</a></div>
 <p><a href="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2017/04/05/1/3359627.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;sl=W&amp;fw=1050&amp;exp=3600" target="_blank" rel="noopener"><img src="../images/cf7f36e81d28543b.jpg" alt="圖片" loading="lazy"></a></p>
 <p>交通部研議讓中華郵政進軍長照業務，結合簡易壽險，發展社區性日間照護和訪視業務，圖為屏東郵差幾年前推出「超級任務」，為老人送愛心餐。 本報資料照片</p>
@@ -84,9 +84,9 @@
 </div>
 <div class="related"><h2 class="section">相關文章</h2>
 <ul class="posts">
-<li><a href="../posts/4043558542.html">交部擬推郵局長照網 上萬郵差成好幫手</a><span class="meta">2017-04-05｜倉儲配送與供應鏈</span></li>
-<li><a href="../posts/4041800996.html">歐陸首例！第三方物流周日不打烊，荷蘭郵局明年Q2擴大網購服務規模</a><span class="meta">2014-12-02｜倉儲配送與供應鏈</span></li>
-<li><a href="../posts/4039644705.html">靠街頭智慧突圍的低價快遞霸王(以前的十元快遞)</a><span class="meta">2010-07-19｜倉儲配送與供應鏈</span></li>
+<li data-date="2017-04-05"><a href="../posts/4043558542.html">交部擬推郵局長照網 上萬郵差成好幫手</a><span class="meta">2017-04-05｜倉儲配送與供應鏈</span></li>
+<li data-date="2014-12-02"><a href="../posts/4041800996.html">歐陸首例！第三方物流周日不打烊，荷蘭郵局明年Q2擴大網購服務規模</a><span class="meta">2014-12-02｜倉儲配送與供應鏈</span></li>
+<li data-date="2010-07-19"><a href="../posts/4039644705.html">靠街頭智慧突圍的低價快遞霸王(以前的十元快遞)</a><span class="meta">2010-07-19｜倉儲配送與供應鏈</span></li>
 </ul>
 </div>
 <hr>
@@ -128,11 +128,11 @@ s.setAttribute('data-timestamp', +new Date());
 
 <h2 class="section">熱門文章</h2>
 <ul class="popular">
-<li><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
-<li><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
-<li><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
-<li><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
-<li><a href="../posts/4041752954.html">人生只有三天</a></li>
+<li data-date="2026-12-27"><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
+<li data-date="2026-12-25"><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
+<li data-date="2026-12-23"><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
+<li data-date="2026-12-16"><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
+<li data-date="2014-11-13"><a href="../posts/4041752954.html">人生只有三天</a></li>
 </ul>
 <h2 class="section">依標籤瀏覽</h2>
 <div class="tagcloud"><a class="tag" href="../tags/%E5%85%A8%E7%90%83%E7%B6%93%E8%B2%BF.html">全球經貿</a>
@@ -169,6 +169,23 @@ s.setAttribute('data-timestamp', +new Date());
 (function(){var b=document.getElementById('backtop');
 window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>400);},{passive:true});
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+// 三天內新文章 NEW 徽章：依讀者當下日期判斷（含今天共三天，未來日期也算），過期自動消失
+window.__markNew=function(root){
+  var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  (root||document).querySelectorAll('[data-date]').forEach(function(el){
+    if(el.querySelector(':scope > .newbadge')||el.querySelector(':scope > a + .newbadge'))return;
+    var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(el.getAttribute('data-date')||'');
+    if(!m)return;
+    var d=new Date(+m[1],+m[2]-1,+m[3]);
+    var diff=Math.round((today-d)/86400000);
+    if(diff>2)return;
+    var badge=document.createElement('span');
+    badge.className='newbadge';badge.textContent='NEW';
+    var link=el.querySelector(':scope > a');
+    if(link&&el.tagName==='LI')link.after(badge);else el.appendChild(badge);
+  });
+};
+window.__markNew(document);
 </script>
 </body>
 </html>

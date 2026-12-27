@@ -55,7 +55,7 @@
 <main><div class="wrap layout">
 <div class="content">
 <article>
-<h2>青航股份有限公司(7/7(三)止)</h2>
+<h2 data-date="2010-07-06">青航股份有限公司(7/7(三)止)</h2>
 <div class="meta">2010-07-06｜分類：<a href="../categories/%E7%94%A2%E6%A5%AD%E8%B6%A8%E5%8B%A2%E8%88%87%E6%B0%B8%E7%BA%8C.html">產業趨勢與永續</a>｜年份：<a href="../years/2010.html">2010</a>｜標籤：<a class="tag" href="../tags/%E5%9C%8B%E9%9A%9B%E7%89%A9%E6%B5%81%E8%88%87%E6%B5%B7%E7%A9%BA%E9%81%8B.html">國際物流與海空運</a> <a class="tag" href="../tags/%E6%B1%82%E8%81%B7%E8%88%87%E5%8B%9E%E5%8B%95%E6%AC%8A%E7%9B%8A.html">求職與勞動權益</a></div>
 <p><strong>應徵對象：行產管系畢業生、四年級實習生(三升四)</strong></p>
 <p><strong>應徵職務：業務(男女均可)</strong></p>
@@ -72,9 +72,9 @@
 </div>
 <div class="related"><h2 class="section">相關文章</h2>
 <ul class="posts">
-<li><a href="../posts/4039644295.html">失業率增 職訓局今年辦訓容量增三成 物流培訓班，是熱門、就業率高的職前訓練課程</a><span class="meta">2009-02-19｜就業與職涯</span></li>
-<li><a href="../posts/2026122602.html">在 0.1 的微光裡奔跑：給正在逆境中的你</a><span class="meta">2026-12-26｜就業與職涯</span></li>
-<li><a href="../posts/2026122601.html">AI 代理人能打電話談運價，授權邊界誰來定？Freight Technologies 的答案</a><span class="meta">2026-12-26｜智慧物流與AI</span></li>
+<li data-date="2009-02-19"><a href="../posts/4039644295.html">失業率增 職訓局今年辦訓容量增三成 物流培訓班，是熱門、就業率高的職前訓練課程</a><span class="meta">2009-02-19｜就業與職涯</span></li>
+<li data-date="2026-12-26"><a href="../posts/2026122602.html">在 0.1 的微光裡奔跑：給正在逆境中的你</a><span class="meta">2026-12-26｜就業與職涯</span></li>
+<li data-date="2026-12-26"><a href="../posts/2026122601.html">AI 代理人能打電話談運價，授權邊界誰來定？Freight Technologies 的答案</a><span class="meta">2026-12-26｜智慧物流與AI</span></li>
 </ul>
 </div>
 <hr>
@@ -116,11 +116,11 @@ s.setAttribute('data-timestamp', +new Date());
 
 <h2 class="section">熱門文章</h2>
 <ul class="popular">
-<li><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
-<li><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
-<li><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
-<li><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
-<li><a href="../posts/4041752954.html">人生只有三天</a></li>
+<li data-date="2026-12-27"><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
+<li data-date="2026-12-25"><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
+<li data-date="2026-12-23"><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
+<li data-date="2026-12-16"><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
+<li data-date="2014-11-13"><a href="../posts/4041752954.html">人生只有三天</a></li>
 </ul>
 <h2 class="section">依標籤瀏覽</h2>
 <div class="tagcloud"><a class="tag" href="../tags/%E5%85%A8%E7%90%83%E7%B6%93%E8%B2%BF.html">全球經貿</a>
@@ -157,6 +157,23 @@ s.setAttribute('data-timestamp', +new Date());
 (function(){var b=document.getElementById('backtop');
 window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>400);},{passive:true});
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+// 三天內新文章 NEW 徽章：依讀者當下日期判斷（含今天共三天，未來日期也算），過期自動消失
+window.__markNew=function(root){
+  var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  (root||document).querySelectorAll('[data-date]').forEach(function(el){
+    if(el.querySelector(':scope > .newbadge')||el.querySelector(':scope > a + .newbadge'))return;
+    var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(el.getAttribute('data-date')||'');
+    if(!m)return;
+    var d=new Date(+m[1],+m[2]-1,+m[3]);
+    var diff=Math.round((today-d)/86400000);
+    if(diff>2)return;
+    var badge=document.createElement('span');
+    badge.className='newbadge';badge.textContent='NEW';
+    var link=el.querySelector(':scope > a');
+    if(link&&el.tagName==='LI')link.after(badge);else el.appendChild(badge);
+  });
+};
+window.__markNew(document);
 </script>
 </body>
 </html>

@@ -55,7 +55,7 @@
 <main><div class="wrap layout">
 <div class="content">
 <article>
-<h2>豪華拖車頭Volvo FH16 700</h2>
+<h2 data-date="2009-01-23">豪華拖車頭Volvo FH16 700</h2>
 <div class="meta">2009-01-23｜分類：<a href="../categories/%E5%80%89%E5%84%B2%E9%85%8D%E9%80%81%E8%88%87%E4%BE%9B%E6%87%89%E9%8F%88.html">倉儲配送與供應鏈</a>｜年份：<a href="../years/2009.html">2009</a>｜標籤：<a class="tag" href="../tags/%E7%89%A9%E8%81%AF%E7%B6%B2%E8%88%87%E8%B3%87%E6%96%99.html">物聯網與資料</a> <a class="tag" href="../tags/ESG%E8%88%87%E6%B7%A8%E9%9B%B6.html">ESG與淨零</a></div>
 <p>當今市面上最強勁的拖車頭產品，可輸出700匹馬力和321公斤米(3150nm)最高扭力，排氣量一萬六千西西，豪華的內裝配備一點也不輸房車，更重要的是該車不但性能強悍，更率先通過了Euro 5最嚴苛的環保認證。</p>
 <p>周杰倫那台3800萬元的賓士超級跑車SLR722的數據是5500西西，650匹馬力，扭力約778nm，我是比較喜歡這一台啦。</p>
@@ -70,9 +70,9 @@
 </div>
 <div class="related"><h2 class="section">相關文章</h2>
 <ul class="posts">
-<li><a href="../posts/2026122603.html">2030 年倒數：RE100 不是口號，是綠電搶購戰</a><span class="meta">2026-12-26｜產業趨勢與永續</span></li>
-<li><a href="../posts/4041872588.html">中國船運業污染巨大</a><span class="meta">2014-12-29｜倉儲配送與供應鏈</span></li>
-<li><a href="../posts/4041869141.html">新加坡交通部有個「未來部門」，推動史無前例的市級無人車系統(節錄)</a><span class="meta">2014-12-28｜產業趨勢與永續</span></li>
+<li data-date="2026-12-26"><a href="../posts/2026122603.html">2030 年倒數：RE100 不是口號，是綠電搶購戰</a><span class="meta">2026-12-26｜產業趨勢與永續</span></li>
+<li data-date="2014-12-29"><a href="../posts/4041872588.html">中國船運業污染巨大</a><span class="meta">2014-12-29｜倉儲配送與供應鏈</span></li>
+<li data-date="2014-12-28"><a href="../posts/4041869141.html">新加坡交通部有個「未來部門」，推動史無前例的市級無人車系統(節錄)</a><span class="meta">2014-12-28｜產業趨勢與永續</span></li>
 </ul>
 </div>
 <hr>
@@ -114,11 +114,11 @@ s.setAttribute('data-timestamp', +new Date());
 
 <h2 class="section">熱門文章</h2>
 <ul class="popular">
-<li><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
-<li><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
-<li><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
-<li><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
-<li><a href="../posts/4041752954.html">人生只有三天</a></li>
+<li data-date="2026-12-27"><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
+<li data-date="2026-12-25"><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
+<li data-date="2026-12-23"><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
+<li data-date="2026-12-16"><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
+<li data-date="2014-11-13"><a href="../posts/4041752954.html">人生只有三天</a></li>
 </ul>
 <h2 class="section">依標籤瀏覽</h2>
 <div class="tagcloud"><a class="tag" href="../tags/%E5%85%A8%E7%90%83%E7%B6%93%E8%B2%BF.html">全球經貿</a>
@@ -155,6 +155,23 @@ s.setAttribute('data-timestamp', +new Date());
 (function(){var b=document.getElementById('backtop');
 window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>400);},{passive:true});
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+// 三天內新文章 NEW 徽章：依讀者當下日期判斷（含今天共三天，未來日期也算），過期自動消失
+window.__markNew=function(root){
+  var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  (root||document).querySelectorAll('[data-date]').forEach(function(el){
+    if(el.querySelector(':scope > .newbadge')||el.querySelector(':scope > a + .newbadge'))return;
+    var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(el.getAttribute('data-date')||'');
+    if(!m)return;
+    var d=new Date(+m[1],+m[2]-1,+m[3]);
+    var diff=Math.round((today-d)/86400000);
+    if(diff>2)return;
+    var badge=document.createElement('span');
+    badge.className='newbadge';badge.textContent='NEW';
+    var link=el.querySelector(':scope > a');
+    if(link&&el.tagName==='LI')link.after(badge);else el.appendChild(badge);
+  });
+};
+window.__markNew(document);
 </script>
 </body>
 </html>

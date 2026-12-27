@@ -56,12 +56,12 @@
 <div class="content">
 <h2>2011 年文章</h2>
 <ul class="posts">
-<li><a href="../posts/4039644753.html">胡老師『股市十大買訊』</a><span class="meta">2011-05-21｜生活隨筆與投資</span></li>
-<li><a href="../posts/4039644751.html">股市叢林的生存之道</a><span class="meta">2011-05-21｜生活隨筆與投資</span></li>
-<li><a href="../posts/4039644749.html">股票二忠告、烏龜三原則、投資五原則？</a><span class="meta">2011-05-21｜生活隨筆與投資</span></li>
-<li><a href="../posts/4039644747.html">股市獲利五大祕招</a><span class="meta">2011-05-21｜生活隨筆與投資</span></li>
-<li><a href="../posts/4039644745.html">胡立陽老師的股票十大買賣訊</a><span class="meta">2011-05-21｜生活隨筆與投資</span></li>
-<li><a href="../posts/4039644743.html">[轉貼] 胡立陽老師-大賺小賠股市投資法</a><span class="meta">2011-05-21｜生活隨筆與投資</span></li>
+<li data-date="2011-05-21"><a href="../posts/4039644753.html">胡老師『股市十大買訊』</a><span class="meta">2011-05-21｜生活隨筆與投資</span></li>
+<li data-date="2011-05-21"><a href="../posts/4039644751.html">股市叢林的生存之道</a><span class="meta">2011-05-21｜生活隨筆與投資</span></li>
+<li data-date="2011-05-21"><a href="../posts/4039644749.html">股票二忠告、烏龜三原則、投資五原則？</a><span class="meta">2011-05-21｜生活隨筆與投資</span></li>
+<li data-date="2011-05-21"><a href="../posts/4039644747.html">股市獲利五大祕招</a><span class="meta">2011-05-21｜生活隨筆與投資</span></li>
+<li data-date="2011-05-21"><a href="../posts/4039644745.html">胡立陽老師的股票十大買賣訊</a><span class="meta">2011-05-21｜生活隨筆與投資</span></li>
+<li data-date="2011-05-21"><a href="../posts/4039644743.html">[轉貼] 胡立陽老師-大賺小賠股市投資法</a><span class="meta">2011-05-21｜生活隨筆與投資</span></li>
 </ul>
 </div>
 <aside class="side">
@@ -86,11 +86,11 @@
 
 <h2 class="section">熱門文章</h2>
 <ul class="popular">
-<li><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
-<li><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
-<li><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
-<li><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
-<li><a href="../posts/4041752954.html">人生只有三天</a></li>
+<li data-date="2026-12-27"><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
+<li data-date="2026-12-25"><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
+<li data-date="2026-12-23"><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
+<li data-date="2026-12-16"><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
+<li data-date="2014-11-13"><a href="../posts/4041752954.html">人生只有三天</a></li>
 </ul>
 <h2 class="section">依標籤瀏覽</h2>
 <div class="tagcloud"><a class="tag" href="../tags/%E5%85%A8%E7%90%83%E7%B6%93%E8%B2%BF.html">全球經貿</a>
@@ -127,6 +127,23 @@
 (function(){var b=document.getElementById('backtop');
 window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>400);},{passive:true});
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+// 三天內新文章 NEW 徽章：依讀者當下日期判斷（含今天共三天，未來日期也算），過期自動消失
+window.__markNew=function(root){
+  var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  (root||document).querySelectorAll('[data-date]').forEach(function(el){
+    if(el.querySelector(':scope > .newbadge')||el.querySelector(':scope > a + .newbadge'))return;
+    var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(el.getAttribute('data-date')||'');
+    if(!m)return;
+    var d=new Date(+m[1],+m[2]-1,+m[3]);
+    var diff=Math.round((today-d)/86400000);
+    if(diff>2)return;
+    var badge=document.createElement('span');
+    badge.className='newbadge';badge.textContent='NEW';
+    var link=el.querySelector(':scope > a');
+    if(link&&el.tagName==='LI')link.after(badge);else el.appendChild(badge);
+  });
+};
+window.__markNew(document);
 </script>
 </body>
 </html>

@@ -55,7 +55,7 @@
 <main><div class="wrap layout">
 <div class="content">
 <article>
-<h2>谷歌於澳洲開始嘗試以無人駕駛機運送貨物</h2>
+<h2 data-date="2014-09-08">谷歌於澳洲開始嘗試以無人駕駛機運送貨物</h2>
 <div class="meta">2014-09-08｜分類：<a href="../categories/%E6%99%BA%E6%85%A7%E7%89%A9%E6%B5%81%E8%88%87AI.html">智慧物流與AI</a>｜年份：<a href="../years/2014.html">2014</a>｜標籤：<a class="tag" href="../tags/%E7%84%A1%E4%BA%BA%E6%A9%9F%E8%88%87%E8%87%AA%E9%A7%95.html">無人機與自駕</a> <a class="tag" href="../tags/%E5%93%81%E7%89%8C%E6%A1%88%E4%BE%8B.html">品牌案例</a></div>
 <p>Google的先進研究實驗室Google X於2014年8月28日宣布，其正在開發的無人駕駛飛機計畫（Project Wing）飛機原型（Drone），已經於8月稍早在澳洲昆士蘭執行任務時，成功遞送牛接種疫苗、水、收音機、狗飼料與糖果等物資至兩座農場主人的手中。</p>
 <p>下圖：谷歌的 Project Wind 之無人駕駛飛機原型 Drone 運送包裹 ( Source :  <a href="https://www.cnn.com/2014/08/28/tech/innovation/google-drone-delivery/index.html" target="_blank" rel="noopener">CNN</a> ， 2014 年 8 月)</p>
@@ -82,9 +82,9 @@ Administration）正在考慮修改法律，期望能夠核准商用無人駕駛
 </div>
 <div class="related"><h2 class="section">相關文章</h2>
 <ul class="posts">
-<li><a href="../posts/4041056207.html">Google自動駕駛車更新軟體：已能應付市區路況</a><span class="meta">2014-04-29｜智慧物流與AI</span></li>
-<li><a href="../posts/4040137976.html">無人機未上 亞馬遜先用機器人</a><span class="meta">2013-12-09｜智慧物流與AI</span></li>
-<li><a href="../posts/4040252255.html">不只Amazon想飛！UPS也在測試「無人機」送貨服務</a><span class="meta">2013-12-06｜智慧物流與AI</span></li>
+<li data-date="2014-04-29"><a href="../posts/4041056207.html">Google自動駕駛車更新軟體：已能應付市區路況</a><span class="meta">2014-04-29｜智慧物流與AI</span></li>
+<li data-date="2013-12-09"><a href="../posts/4040137976.html">無人機未上 亞馬遜先用機器人</a><span class="meta">2013-12-09｜智慧物流與AI</span></li>
+<li data-date="2013-12-06"><a href="../posts/4040252255.html">不只Amazon想飛！UPS也在測試「無人機」送貨服務</a><span class="meta">2013-12-06｜智慧物流與AI</span></li>
 </ul>
 </div>
 <hr>
@@ -126,11 +126,11 @@ s.setAttribute('data-timestamp', +new Date());
 
 <h2 class="section">熱門文章</h2>
 <ul class="popular">
-<li><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
-<li><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
-<li><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
-<li><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
-<li><a href="../posts/4041752954.html">人生只有三天</a></li>
+<li data-date="2026-12-27"><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
+<li data-date="2026-12-25"><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
+<li data-date="2026-12-23"><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
+<li data-date="2026-12-16"><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
+<li data-date="2014-11-13"><a href="../posts/4041752954.html">人生只有三天</a></li>
 </ul>
 <h2 class="section">依標籤瀏覽</h2>
 <div class="tagcloud"><a class="tag" href="../tags/%E5%85%A8%E7%90%83%E7%B6%93%E8%B2%BF.html">全球經貿</a>
@@ -167,6 +167,23 @@ s.setAttribute('data-timestamp', +new Date());
 (function(){var b=document.getElementById('backtop');
 window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>400);},{passive:true});
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+// 三天內新文章 NEW 徽章：依讀者當下日期判斷（含今天共三天，未來日期也算），過期自動消失
+window.__markNew=function(root){
+  var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  (root||document).querySelectorAll('[data-date]').forEach(function(el){
+    if(el.querySelector(':scope > .newbadge')||el.querySelector(':scope > a + .newbadge'))return;
+    var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(el.getAttribute('data-date')||'');
+    if(!m)return;
+    var d=new Date(+m[1],+m[2]-1,+m[3]);
+    var diff=Math.round((today-d)/86400000);
+    if(diff>2)return;
+    var badge=document.createElement('span');
+    badge.className='newbadge';badge.textContent='NEW';
+    var link=el.querySelector(':scope > a');
+    if(link&&el.tagName==='LI')link.after(badge);else el.appendChild(badge);
+  });
+};
+window.__markNew(document);
 </script>
 </body>
 </html>

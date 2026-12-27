@@ -55,7 +55,7 @@
 <main><div class="wrap layout">
 <div class="content">
 <article>
-<h2>雙11備戰 陸空總動員</h2>
+<h2 data-date="2014-10-29">雙11備戰 陸空總動員</h2>
 <div class="meta">2014-10-29｜分類：<a href="../categories/%E9%9B%BB%E5%95%86%E8%88%87%E9%9B%B6%E5%94%AE%E6%B5%81%E9%80%9A.html">電商與零售流通</a>｜年份：<a href="../years/2014.html">2014</a>｜標籤：<a class="tag" href="../tags/%E5%9C%8B%E9%9A%9B%E7%89%A9%E6%B5%81%E8%88%87%E6%B5%B7%E7%A9%BA%E9%81%8B.html">國際物流與海空運</a> <a class="tag" href="../tags/%E5%80%89%E5%84%B2%E8%87%AA%E5%8B%95%E5%8C%96.html">倉儲自動化</a> <a class="tag" href="../tags/%E5%AE%85%E9%85%8D%E8%88%87%E6%9C%80%E5%BE%8C%E4%B8%80%E5%93%A9.html">宅配與最後一哩</a></div>
 <p>大陸國家郵政局預計，今年「雙11」期間的快件業務量將突破5億件，比去年同期成長近五成。為了備戰「雙11」的運輸高峰，順豐表示，「雙11」期間，順豐的36架貨機將全部投入使用，並且會增加鐵路運輸比重，同時增加地面配送車的數量，順豐也將投入更多的配送人力，並加快夜間分揀配送的速度。</p>
 <p>京華時報報導，順豐一個月前便開始規畫陸空運輸的相關細節，包含調度貨機、車輛、人員、場地，並制訂相關方案以應付突發狀況。</p>
@@ -73,9 +73,9 @@
 </div>
 <div class="related"><h2 class="section">相關文章</h2>
 <ul class="posts">
-<li><a href="../posts/4041496167.html">計程車司機的一堂生動的MBA課</a><span class="meta">2014-08-27｜生活隨筆與投資</span></li>
-<li><a href="../posts/4041433272.html">海運快遞專區 明年初啟用</a><span class="meta">2014-08-11｜倉儲配送與供應鏈</span></li>
-<li><a href="../posts/4040252228.html">飛越萊茵河配送感冒藥　德國DHL無人機首次測試成功</a><span class="meta">2013-12-12｜智慧物流與AI</span></li>
+<li data-date="2014-08-27"><a href="../posts/4041496167.html">計程車司機的一堂生動的MBA課</a><span class="meta">2014-08-27｜生活隨筆與投資</span></li>
+<li data-date="2014-08-11"><a href="../posts/4041433272.html">海運快遞專區 明年初啟用</a><span class="meta">2014-08-11｜倉儲配送與供應鏈</span></li>
+<li data-date="2013-12-12"><a href="../posts/4040252228.html">飛越萊茵河配送感冒藥　德國DHL無人機首次測試成功</a><span class="meta">2013-12-12｜智慧物流與AI</span></li>
 </ul>
 </div>
 <hr>
@@ -117,11 +117,11 @@ s.setAttribute('data-timestamp', +new Date());
 
 <h2 class="section">熱門文章</h2>
 <ul class="popular">
-<li><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
-<li><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
-<li><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
-<li><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
-<li><a href="../posts/4041752954.html">人生只有三天</a></li>
+<li data-date="2026-12-27"><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
+<li data-date="2026-12-25"><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
+<li data-date="2026-12-23"><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
+<li data-date="2026-12-16"><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
+<li data-date="2014-11-13"><a href="../posts/4041752954.html">人生只有三天</a></li>
 </ul>
 <h2 class="section">依標籤瀏覽</h2>
 <div class="tagcloud"><a class="tag" href="../tags/%E5%85%A8%E7%90%83%E7%B6%93%E8%B2%BF.html">全球經貿</a>
@@ -158,6 +158,23 @@ s.setAttribute('data-timestamp', +new Date());
 (function(){var b=document.getElementById('backtop');
 window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>400);},{passive:true});
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+// 三天內新文章 NEW 徽章：依讀者當下日期判斷（含今天共三天，未來日期也算），過期自動消失
+window.__markNew=function(root){
+  var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  (root||document).querySelectorAll('[data-date]').forEach(function(el){
+    if(el.querySelector(':scope > .newbadge')||el.querySelector(':scope > a + .newbadge'))return;
+    var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(el.getAttribute('data-date')||'');
+    if(!m)return;
+    var d=new Date(+m[1],+m[2]-1,+m[3]);
+    var diff=Math.round((today-d)/86400000);
+    if(diff>2)return;
+    var badge=document.createElement('span');
+    badge.className='newbadge';badge.textContent='NEW';
+    var link=el.querySelector(':scope > a');
+    if(link&&el.tagName==='LI')link.after(badge);else el.appendChild(badge);
+  });
+};
+window.__markNew(document);
 </script>
 </body>
 </html>

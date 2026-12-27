@@ -68,11 +68,11 @@
 <a class="tag" href="categories/%E7%94%9F%E6%B4%BB%E9%9A%A8%E7%AD%86%E8%88%87%E6%8A%95%E8%B3%87.html">生活隨筆與投資</a></p>
 
 <h2 class="section">演講邀約</h2>
-<p>多次受邀至台中、苗栗、新竹、桃園等地就業中心及公協會擔任實務講師，演講主題包括：</p>
+<p>多次受邀至台中、苗栗、新竹、桃園等地就業中心及公協會擔任實務講師，演講主題方向：</p>
 <ul>
 <li>AI 在物流上的應用：從倉儲自動化到現場人員的新價值</li>
 <li>智慧物流發展趨勢：從智慧物流到 AI 物流升級</li>
-<li>AI 進場後，工作不是消失，是換樣子</li>
+<li>鼎新 ERP 規劃與軟體操作教學</li>
 </ul>
 <p>演講邀約請來信：<a href="mailto:sanmu.lin@gmail.com">sanmu.lin@gmail.com</a></p>
 
@@ -85,6 +85,23 @@
 (function(){var b=document.getElementById('backtop');
 window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>400);},{passive:true});
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+// 三天內新文章 NEW 徽章：依讀者當下日期判斷（含今天共三天，未來日期也算），過期自動消失
+window.__markNew=function(root){
+  var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  (root||document).querySelectorAll('[data-date]').forEach(function(el){
+    if(el.querySelector(':scope > .newbadge')||el.querySelector(':scope > a + .newbadge'))return;
+    var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(el.getAttribute('data-date')||'');
+    if(!m)return;
+    var d=new Date(+m[1],+m[2]-1,+m[3]);
+    var diff=Math.round((today-d)/86400000);
+    if(diff>2)return;
+    var badge=document.createElement('span');
+    badge.className='newbadge';badge.textContent='NEW';
+    var link=el.querySelector(':scope > a');
+    if(link&&el.tagName==='LI')link.after(badge);else el.appendChild(badge);
+  });
+};
+window.__markNew(document);
 </script>
 </body>
 </html>

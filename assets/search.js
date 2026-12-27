@@ -11,9 +11,10 @@
     if(!list.length){box.innerHTML='<p>找不到符合「'+esc(q)+'」的文章。</p>';return;}
     var h='<p>搜尋結果：</p><ul class="posts">';
     list.slice(0,50).forEach(function(a){
-      h+='<li><a href="'+esc(prefix+a.url)+'">'+esc(a.title)+'</a><span class="meta">'+esc(a.date)+'｜'+esc(a.category)+'</span></li>';
+      h+='<li data-date="'+esc(a.date)+'"><a href="'+esc(prefix+a.url)+'">'+esc(a.title)+'</a><span class="meta">'+esc(a.date)+'｜'+esc(a.category)+'</span></li>';
     });
     box.innerHTML=h+'</ul>';
+    if(window.__markNew)window.__markNew(box);
   }
   input.addEventListener('input',function(){
     var q=input.value.trim().toLowerCase();

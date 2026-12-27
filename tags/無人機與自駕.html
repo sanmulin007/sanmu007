@@ -56,13 +56,13 @@
 <div class="content">
 <h2>標籤：無人機與自駕</h2>
 <ul class="posts">
-<li><a href="../posts/4041869141.html">新加坡交通部有個「未來部門」，推動史無前例的市級無人車系統(節錄)</a><span class="meta">2014-12-28｜產業趨勢與永續</span></li>
-<li><a href="../posts/4041861323.html">新加坡正在測試無人的士，又有人要失業了？</a><span class="meta">2014-12-25｜產業趨勢與永續</span></li>
-<li><a href="../posts/4041534033.html">谷歌於澳洲開始嘗試以無人駕駛機運送貨物</a><span class="meta">2014-09-08｜智慧物流與AI</span></li>
-<li><a href="../posts/4041056207.html">Google自動駕駛車更新軟體：已能應付市區路況</a><span class="meta">2014-04-29｜智慧物流與AI</span></li>
-<li><a href="../posts/4040850287.html">汽車變身客廳 自駕車2020年問世</a><span class="meta">2014-03-11｜智慧物流與AI</span></li>
-<li><a href="../posts/4040137976.html">無人機未上 亞馬遜先用機器人</a><span class="meta">2013-12-09｜智慧物流與AI</span></li>
-<li><a href="../posts/4040252255.html">不只Amazon想飛！UPS也在測試「無人機」送貨服務</a><span class="meta">2013-12-06｜智慧物流與AI</span></li>
+<li data-date="2014-12-28"><a href="../posts/4041869141.html">新加坡交通部有個「未來部門」，推動史無前例的市級無人車系統(節錄)</a><span class="meta">2014-12-28｜產業趨勢與永續</span></li>
+<li data-date="2014-12-25"><a href="../posts/4041861323.html">新加坡正在測試無人的士，又有人要失業了？</a><span class="meta">2014-12-25｜產業趨勢與永續</span></li>
+<li data-date="2014-09-08"><a href="../posts/4041534033.html">谷歌於澳洲開始嘗試以無人駕駛機運送貨物</a><span class="meta">2014-09-08｜智慧物流與AI</span></li>
+<li data-date="2014-04-29"><a href="../posts/4041056207.html">Google自動駕駛車更新軟體：已能應付市區路況</a><span class="meta">2014-04-29｜智慧物流與AI</span></li>
+<li data-date="2014-03-11"><a href="../posts/4040850287.html">汽車變身客廳 自駕車2020年問世</a><span class="meta">2014-03-11｜智慧物流與AI</span></li>
+<li data-date="2013-12-09"><a href="../posts/4040137976.html">無人機未上 亞馬遜先用機器人</a><span class="meta">2013-12-09｜智慧物流與AI</span></li>
+<li data-date="2013-12-06"><a href="../posts/4040252255.html">不只Amazon想飛！UPS也在測試「無人機」送貨服務</a><span class="meta">2013-12-06｜智慧物流與AI</span></li>
 </ul>
 </div>
 <aside class="side">
@@ -87,11 +87,11 @@
 
 <h2 class="section">熱門文章</h2>
 <ul class="popular">
-<li><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
-<li><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
-<li><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
-<li><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
-<li><a href="../posts/4041752954.html">人生只有三天</a></li>
+<li data-date="2026-12-27"><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
+<li data-date="2026-12-25"><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
+<li data-date="2026-12-23"><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
+<li data-date="2026-12-16"><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
+<li data-date="2014-11-13"><a href="../posts/4041752954.html">人生只有三天</a></li>
 </ul>
 <h2 class="section">依標籤瀏覽</h2>
 <div class="tagcloud"><a class="tag" href="../tags/%E5%85%A8%E7%90%83%E7%B6%93%E8%B2%BF.html">全球經貿</a>
@@ -128,6 +128,23 @@
 (function(){var b=document.getElementById('backtop');
 window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>400);},{passive:true});
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+// 三天內新文章 NEW 徽章：依讀者當下日期判斷（含今天共三天，未來日期也算），過期自動消失
+window.__markNew=function(root){
+  var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  (root||document).querySelectorAll('[data-date]').forEach(function(el){
+    if(el.querySelector(':scope > .newbadge')||el.querySelector(':scope > a + .newbadge'))return;
+    var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(el.getAttribute('data-date')||'');
+    if(!m)return;
+    var d=new Date(+m[1],+m[2]-1,+m[3]);
+    var diff=Math.round((today-d)/86400000);
+    if(diff>2)return;
+    var badge=document.createElement('span');
+    badge.className='newbadge';badge.textContent='NEW';
+    var link=el.querySelector(':scope > a');
+    if(link&&el.tagName==='LI')link.after(badge);else el.appendChild(badge);
+  });
+};
+window.__markNew(document);
 </script>
 </body>
 </html>

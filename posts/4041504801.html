@@ -55,7 +55,7 @@
 <main><div class="wrap layout">
 <div class="content">
 <article>
-<h2>演講，總是聽完就忘？學會聽演講4技巧，從此演講不再白聽！</h2>
+<h2 data-date="2014-08-29">演講，總是聽完就忘？學會聽演講4技巧，從此演講不再白聽！</h2>
 <div class="meta">2014-08-29｜分類：<a href="../categories/%E7%94%9F%E6%B4%BB%E9%9A%A8%E7%AD%86%E8%88%87%E6%8A%95%E8%B3%87.html">生活隨筆與投資</a>｜年份：<a href="../years/2014.html">2014</a>｜標籤：<a class="tag" href="../tags/%E8%AA%B2%E7%A8%8B%E6%95%99%E6%9D%90.html">課程教材</a> <a class="tag" href="../tags/%E9%9A%A8%E7%AD%86%E8%88%87%E6%8A%95%E8%B3%87.html">隨筆與投資</a></div>
 <p>撰文 / 陳芳毓</p>
 <p>聽演講，記筆記，也需要特殊技巧，來強化記憶和理解。排名全美第11的達特茅斯學院（Dartmouth College）網站上，提供了相關的學習技巧，可供經理人自學時參考。</p>
@@ -127,9 +127,9 @@
 </div>
 <div class="related"><h2 class="section">相關文章</h2>
 <ul class="posts">
-<li><a href="../posts/4041865940.html">鮪魚養殖名校近畿大，報考人數贏早稻田</a><span class="meta">2014-12-26｜生活隨筆與投資</span></li>
-<li><a href="../posts/4041199164.html">讓上課就像是打LOL或者是魔獸一樣，發動技能就可遲交作業！</a><span class="meta">2014-06-08｜生活隨筆與投資</span></li>
-<li><a href="../posts/4039644017.html">[叮嚀]盜拷教材應試 6大學生函辦</a><span class="meta">2009-01-09｜生活隨筆與投資</span></li>
+<li data-date="2014-12-26"><a href="../posts/4041865940.html">鮪魚養殖名校近畿大，報考人數贏早稻田</a><span class="meta">2014-12-26｜生活隨筆與投資</span></li>
+<li data-date="2014-06-08"><a href="../posts/4041199164.html">讓上課就像是打LOL或者是魔獸一樣，發動技能就可遲交作業！</a><span class="meta">2014-06-08｜生活隨筆與投資</span></li>
+<li data-date="2009-01-09"><a href="../posts/4039644017.html">[叮嚀]盜拷教材應試 6大學生函辦</a><span class="meta">2009-01-09｜生活隨筆與投資</span></li>
 </ul>
 </div>
 <hr>
@@ -171,11 +171,11 @@ s.setAttribute('data-timestamp', +new Date());
 
 <h2 class="section">熱門文章</h2>
 <ul class="popular">
-<li><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
-<li><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
-<li><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
-<li><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
-<li><a href="../posts/4041752954.html">人生只有三天</a></li>
+<li data-date="2026-12-27"><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
+<li data-date="2026-12-25"><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
+<li data-date="2026-12-23"><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
+<li data-date="2026-12-16"><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
+<li data-date="2014-11-13"><a href="../posts/4041752954.html">人生只有三天</a></li>
 </ul>
 <h2 class="section">依標籤瀏覽</h2>
 <div class="tagcloud"><a class="tag" href="../tags/%E5%85%A8%E7%90%83%E7%B6%93%E8%B2%BF.html">全球經貿</a>
@@ -212,6 +212,23 @@ s.setAttribute('data-timestamp', +new Date());
 (function(){var b=document.getElementById('backtop');
 window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>400);},{passive:true});
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+// 三天內新文章 NEW 徽章：依讀者當下日期判斷（含今天共三天，未來日期也算），過期自動消失
+window.__markNew=function(root){
+  var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  (root||document).querySelectorAll('[data-date]').forEach(function(el){
+    if(el.querySelector(':scope > .newbadge')||el.querySelector(':scope > a + .newbadge'))return;
+    var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(el.getAttribute('data-date')||'');
+    if(!m)return;
+    var d=new Date(+m[1],+m[2]-1,+m[3]);
+    var diff=Math.round((today-d)/86400000);
+    if(diff>2)return;
+    var badge=document.createElement('span');
+    badge.className='newbadge';badge.textContent='NEW';
+    var link=el.querySelector(':scope > a');
+    if(link&&el.tagName==='LI')link.after(badge);else el.appendChild(badge);
+  });
+};
+window.__markNew(document);
 </script>
 </body>
 </html>
