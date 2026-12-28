@@ -1,4 +1,1 @@
-_build.py
-image-map.json
-__pycache__/
-*.zip
+node_modules
