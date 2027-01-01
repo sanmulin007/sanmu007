@@ -18,6 +18,7 @@ jobs:
           echo "Zip: $ZIP"
           mkdir -p /tmp/site
           unzip -q -o "$ZIP" -d /tmp/site
+          chmod -R u+rwX /tmp/site
           SRC=/tmp/site
           if [ ! -f /tmp/site/index.html ]; then
             INNER=$(find /tmp/site -maxdepth 3 -name index.html | head -n 1)
