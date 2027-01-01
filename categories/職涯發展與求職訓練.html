@@ -74,6 +74,7 @@
 </ul>
 </div>
 <aside class="side">
+<h2 class="section">當地天氣</h2><div id="weather-box">取得位置中…</div><script>(function(){var b=document.getElementById('weather-box');function show(lat,lon,name){fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code&timezone=auto').then(r=>r.json()).then(d=>{var c=d.current;b.textContent=(name?name+' ':'')+c.temperature_2m+'°C';}).catch(()=>b.textContent='天氣取得失敗');}if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>show(p.coords.latitude,p.coords.longitude,''),()=>show(24.99,121.30,'桃園')); }else{show(24.99,121.30,'桃園');}})();</script>
 <h2 class="section">站內搜尋</h2>
 <input class="searchbox" id="search-input" type="search" data-index="../search-index.json" data-prefix="../" placeholder="搜尋標題、分類或關鍵字">
 <div id="search-results"></div>
