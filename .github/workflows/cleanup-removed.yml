@@ -1,0 +1,22 @@
+name: cleanup-removed
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-removed.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove deleted posts and old categories
+        run: |
+          for id in 4043443288 4042224302 4039644703 4039644695 4039644693 4039644687 4039644599 4039644467 4039644463 4039644449 4039644229 4039644175 4039644139 4039644071 4039644005 4039643949; do rm -f "posts/$id.html"; done
+          rm -f categories/智慧物流與AI.html categories/倉儲配送與供應鏈.html categories/電商與零售流通.html categories/產業趨勢與永續.html categories/就業與職涯.html categories/教學與證照資源.html categories/生活隨筆與投資.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Remove 16 deleted posts and old category pages' || exit 0
+          git push
