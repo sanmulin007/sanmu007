@@ -10,13 +10,13 @@ header.site h1{margin:0;font-size:1.7rem}
 header.site h1 a{color:#fff}
 header.site p{margin:6px 0 0;color:rgba(255,255,255,.85)}
 nav.main{background:#e6f4f1}
-nav.main .wrap{display:flex;gap:6px;flex-wrap:nowrap;font-size:.82rem;white-space:nowrap;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.main .wrap{display:flex;gap:6px;flex-wrap:wrap;font-size:.82rem;white-space:nowrap;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 nav.main .wrap::-webkit-scrollbar{display:none}
 nav.main a{flex:0 0 auto;white-space:nowrap;color:#fff;background:linear-gradient(180deg,#14957f,#0f766e);border-radius:999px;padding:5px 11px;font-weight:600;box-shadow:0 1px 3px rgba(15,118,110,.35);transition:background .15s,transform .15s}
 nav.main a:hover{background:linear-gradient(180deg,#0f766e,#0b5a53);text-decoration:none;transform:translateY(-1px)}
 .tickerbar{background:var(--bg);border-bottom:1px solid var(--border)}
 .ticker{min-height:46px}
-.adcarousel{position:relative;margin:14px 0;aspect-ratio:5/3}
+.adcarousel{position:relative;position:relative;margin:14px 0;aspect-ratio:5/3}
 .adcarousel .adslide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
 .adcarousel .adslide.active{opacity:1;pointer-events:auto}
 .adcarousel img{width:100%;height:100%;object-fit:cover;display:block;border-radius:10px;border:1px solid var(--border)}

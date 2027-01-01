@@ -27,32 +27,6 @@
 <a href="../about.html">關於我</a>
 </div></nav>
 </header>
-<div class="tickerbar"><div class="wrap">
-<div class="ticker tradingview-widget-container">
-<div class="tradingview-widget-container__widget"></div>
-<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-{
-  "symbols": [
-      {"proName": "TWSE:IX0001", "title": "加權指數"},
-      {"proName": "AMEX:EWT", "title": "台灣50 ETF"},
-      {"proName": "FOREXCOM:DJI", "title": "道瓊"},
-      {"proName": "AMEX:SPY", "title": "S&P 500（SPY）"},
-      {"proName": "NASDAQ:QQQ", "title": "那斯達克 QQQ"},
-      {"proName": "NASDAQ:SOXX", "title": "費半 SOXX"},
-      {"proName": "NASDAQ:NVDA", "title": "NVIDIA"},
-      {"proName": "NASDAQ:AAPL", "title": "Apple"},
-      {"proName": "NASDAQ:TSLA", "title": "Tesla"},
-      {"proName": "NYSE:TSM", "title": "台積電 ADR（TSM）"}
-  ],
-  "showSymbolLogo": true,
-  "colorTheme": "light",
-  "isTransparent": true,
-  "displayMode": "adaptive",
-  "locale": "zh_TW"
-}
-</script>
-</div>
-</div></div>
 <main><div class="wrap layout">
 <div class="content">
 <article>
@@ -103,19 +77,27 @@ s.setAttribute('data-timestamp', +new Date());
 </div>
 <aside class="side">
 <h2 class="section">當地天氣</h2><div id="weather-box">取得位置中…</div><script>(function(){var b=document.getElementById('weather-box');function show(lat,lon,name){fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code&timezone=auto').then(r=>r.json()).then(d=>{var c=d.current;b.textContent='所在地：'+(name?name+' ':'')+c.temperature_2m+'°C';}).catch(()=>b.textContent='天氣取得失敗');}if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+p.coords.latitude+'&longitude='+p.coords.longitude+'&localityLanguage=zh').then(r=>r.json()).then(g=>show(p.coords.latitude,p.coords.longitude,g.city||g.locality||'當地')).catch(()=>show(p.coords.latitude,p.coords.longitude,'當地'));},()=>show(24.99,121.30,'桃園')); }else{show(24.99,121.30,'桃園');}})();</script>
-<h2 class="section">站內搜尋</h2>
-<input class="searchbox" id="search-input" type="search" data-index="../search-index.json" data-prefix="../" placeholder="搜尋標題、分類或關鍵字">
-<div id="search-results"></div>
-<script src="../assets/search.js"></script>
 <div class="adcarousel">
-<a class="adslide active" href="https://vplus-shop.com/" target="_blank" rel="noopener"><img src="../images/ad-vplus-select.png" alt="V家選物 V+SELECT"></a>
-<a class="adslide" href="posts/2026123101.html" target="_blank" rel="noopener"><img src="../images/ai-smart-manufacturing-poster.png" alt="AI 智慧製造招生"></a>
+<a class="adslide active" href="https://vplus-shop.com/" target="_blank" rel="noopener"><img src="../images/ad-vplus-select.png" alt="V家選物 V+SELECT"><span style="position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:2px 6px;border-radius:4px">廣告</span></a>
+<a class="adslide" href="posts/2026123101.html" target="_blank" rel="noopener"><img src="../images/ai-smart-manufacturing-poster.png" alt="AI 智慧製造招生"><span style="position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:2px 6px;border-radius:4px">廣告</span></a>
 </div>
 <script>
 (function(){var s=document.querySelectorAll('.adcarousel .adslide');if(s.length<2)return;var i=0;
 setInterval(function(){s[i].classList.remove('active');i=(i+1)%s.length;s[i].classList.add('active');},5000);})();
 </script>
 
+<h2 class="section">熱門文章</h2>
+<ul class="popular">
+<li data-date="2026-12-27"><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
+<li data-date="2026-12-25"><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
+<li data-date="2026-12-23"><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
+<li data-date="2026-12-16"><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
+<li data-date="2014-11-13"><a href="../posts/4041752954.html">人生只有三天</a></li>
+</ul>
+<h2 class="section">站內搜尋</h2>
+<input class="searchbox" id="search-input" type="search" data-index="../search-index.json" data-prefix="../" placeholder="搜尋標題、分類或關鍵字">
+<div id="search-results"></div>
+<script src="../assets/search.js"></script>
 <h2 class="section">訂閱新文章</h2>
 <div class="subscribe">
 <p>有新文章時提醒你，不錯過更新。</p>
@@ -127,14 +109,6 @@ setInterval(function(){s[i].classList.remove('active');i=(i+1)%s.length;s[i].cla
 </form>
 </div>
 
-<h2 class="section">熱門文章</h2>
-<ul class="popular">
-<li data-date="2026-12-27"><a href="../posts/2026122702.html">AI 正在重演《創世記》？當造物聰明到超越造物主</a></li>
-<li data-date="2026-12-25"><a href="../posts/2026122501.html">三井、永聯、大陸建設三方結盟：OMEGA 9 賣的是物流地產的資本模式</a></li>
-<li data-date="2026-12-23"><a href="../posts/2026122302.html">鴻海製造的 Carter，進軍全通路倉儲</a></li>
-<li data-date="2026-12-16"><a href="../posts/2026121603.html">AI 進場後，工作不是消失，是換樣子</a></li>
-<li data-date="2014-11-13"><a href="../posts/4041752954.html">人生只有三天</a></li>
-</ul>
 <h2 class="section">依標籤瀏覽</h2>
 <div class="tagcloud"><a class="tag" href="../tags/%E4%BC%81%E6%A5%AD%E5%80%8B%E6%A1%88%E5%89%96%E6%9E%90.html">企業個案剖析</a>
 <a class="tag" href="../tags/%E7%94%A2%E6%A5%AD%E6%94%BF%E7%AD%96%E8%88%87%E7%B6%93%E8%B2%BF.html">產業政策與經貿</a>
