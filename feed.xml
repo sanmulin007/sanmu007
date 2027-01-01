@@ -6,7 +6,15 @@
     <description>智慧物流、供應鏈、電商流通與 AI 趨勢的教學與產業觀察</description>
     <language>zh-Hant</language>
     <atom:link href="https://sanmu007.pages.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 21:05:06 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 22:25:48 +0800</lastBuildDate>
+  <item>
+    <title>從「執行」轉向「定義與把關」：採購 AI 代理人來了</title>
+    <link>https://sanmu007.pages.dev/posts/2027010103.html</link>
+    <guid isPermaLink="true">https://sanmu007.pages.dev/posts/2027010103.html</guid>
+    <pubDate>Fri, 01 Jan 2027 22:30:00 +0800</pubDate>
+    <category>倉儲配送與供應鏈</category>
+    <description>圖片來源：AI 生成示意圖 過去找供應商，買方要花幾週寄信、等回覆、比規格、算總成本。現在 AI 代理人把這件事壓縮到一個下午。SourcingAI 的談判代理人幫小零售商從 300 多家供應商中追問規格、比較總成本；Sourcerer 募資打造從尋源到出貨的自主供應鏈，目標是讓採購流程自動跑完。 搜尋整理交給 AI，規格取捨留給人來決定 AI 擅長的是大量搜尋、追問與整理 ：同一規格問 300 </description>
+  </item>
   <item>
     <title>特斯拉 Optimus 第三代上學，踢足球、搬沙發：人形機器人進倉庫，還差哪一步？</title>
     <link>https://sanmu007.pages.dev/posts/2027010102.html</link>
@@ -158,14 +166,6 @@
     <pubDate>Tue, 20 Aug 2024 00:00:00 +0800</pubDate>
     <category>教學與證照資源</category>
     <description>map</description>
-  </item>
-  <item>
-    <title>送信也送暖...賀陳旦新點子：郵差加入長照</title>
-    <link>https://sanmu007.pages.dev/posts/4043558552.html</link>
-    <guid isPermaLink="true">https://sanmu007.pages.dev/posts/4043558552.html</guid>
-    <pubDate>Wed, 05 Apr 2017 00:00:00 +0800</pubDate>
-    <category>倉儲配送與供應鏈</category>
-    <description>交通部研議讓中華郵政進軍長照業務，結合簡易壽險，發展社區性日間照護和訪視業務，圖為屏東郵差幾年前推出「超級任務」，為老人送愛心餐。 本報資料照片 百年來專攻郵遞、儲匯業務的中華郵政，將轉型進軍長照業務。交通部長賀陳旦認為，中華郵政可盡到更多社會責任，擬以「全台走透透」的郵差關懷偏鄉獨居老人，透過送餐、主動探視等方式，建立通報機制及照護網絡，協助完成「長照的最後一哩路」。 「人」與「科技」長照利基 </description>
   </item>
   </channel>
 </rss>
