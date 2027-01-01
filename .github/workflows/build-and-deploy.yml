@@ -1,0 +1,51 @@
+name: Build Blog & Trigger Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "backup-339/articles/**"
+      - "articles/**"
+      - "free-site/_build.py"
+      - "free-site/image-map.json"
+      - "_build.py"
+      - "image-map.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run _build.py
+        run: |
+          if [ -f "free-site/_build.py" ]; then
+            cd free-site && python3 _build.py
+          elif [ -f "_build.py" ]; then
+            python3 _build.py
+          else
+            echo "找不到 _build.py，請確認目錄結構。" && exit 1
+          fi
+
+      - name: Commit generated static site back to repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: auto-rebuild static site"
+            git push
+          fi
