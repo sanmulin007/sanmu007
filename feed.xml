@@ -6,7 +6,7 @@
     <description>智慧物流、供應鏈、電商流通與 AI 趨勢的教學與產業觀察</description>
     <language>zh-Hant</language>
     <atom:link href="https://sanmu007.pages.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 02 Jan 2027 10:58:21 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 11:54:31 +0800</lastBuildDate>
   <item>
     <title>【致敬傳奇】歡迎回家，牛仔：一場跨越銀幕與時光的溫柔告別</title>
     <link>https://sanmu007.pages.dev/posts/2027010201.html</link>
@@ -14,6 +14,14 @@
     <pubDate>Sat, 02 Jan 2027 00:00:00 +0800</pubDate>
     <category>投資理財與生活隨筆</category>
     <description>克林・伊斯威特（Clint Eastwood，1930年5月31日－2026年12月22日），出生於美國加州舊金山，2026年12月22日在加州卡梅爾安詳辭世，享耆壽96歲。他以電視劇《皮鞭》打開知名度，在《鏢客三部曲》飾演「無名客」家喻戶曉，後以《骯髒哈利》系列塑造鐵漢刑警形象；轉戰導演後，憑《殺無赦》《登峰造擊》兩度奪得奧斯卡最佳導演與最佳影片，演藝生涯超過70年。 在 2026 年聖誕節前後</description>
+  </item>
+  <item>
+    <title>2027第一天 你許願了嗎？大家不約而同把「健康」放第一</title>
+    <link>https://sanmu007.pages.dev/posts/2027010202.html</link>
+    <guid isPermaLink="true">https://sanmu007.pages.dev/posts/2027010202.html</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 +0800</pubDate>
+    <category>投資理財與生活隨筆</category>
+    <description>圖片來源：AI 整理製作（資料來源：Statista Consumer Insights） Statista Consumer Insights 2026 年 10 月調查 1,048 名美國 18–64 歲成人，其中 52% 表示有新年新希望。排名第一是多存錢（46%），第二是吃得更健康（42%），第三是多運動（41%）。 前三名就有兩項與健康有關，說明大家越來越清楚：錢要存，身體更要顧。沒有健</description>
   </item>
   <item>
     <title>放下工作去睡覺「大睡理論」提醒我們：先分清楚，什麼該等、什麼該現在做</title>
@@ -158,14 +166,6 @@
     <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate>
     <category>AI與智慧物流科技</category>
     <description>今晚物流管理課，我用 Amazon 的 VGT1 物流中心當開場案例。這個倉庫裡約有 5,000 台機器人、2,100 名以上員工，每小時處理約 22,000 到 25,000 件商品，庫存容量提升超過五成，DeepFleet 系統協調機器人路線，讓移動時間減少約一成。這些數字是 Amazon 的公開說法，引用時要留意來源。 機器人先接手的是哪一段？ 入庫時，機器人協助搬運與上架；倉內移動靠系統排</description>
-  </item>
-  <item>
-    <title>AI 進場後，工作不是消失，是換樣子</title>
-    <link>https://sanmu007.pages.dev/posts/2026121603.html</link>
-    <guid isPermaLink="true">https://sanmu007.pages.dev/posts/2026121603.html</guid>
-    <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate>
-    <category>職涯發展與求職訓練</category>
-    <description>這兩天在就業趨勢課，學員來自各行各業，不是只有物流業。所以我把例子攤開來講：AI 進場後，工作通常不是整個消失，而是裡面的任務重新分配。 四個領域，同一個模式 製造業：機器視覺先抓瑕疵，人處理例外與製程調整。 零售與服務：自助結帳和 AI 客服先接手，人做體驗、客訴與讓客人再來的溫度。 辦公與行政：AI 寫初稿、整理資料，人做判斷、溝通與最後確認。 醫療照護與教育：AI 協助紀錄與教材，人做照顧、</description>
   </item>
   </channel>
 </rss>
