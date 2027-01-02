@@ -234,7 +234,14 @@ def md_to_html(md: str, prefix: str = "") -> str:
 
     def flush_para():
         if para:
-            out.append("<p>" + "<br>\n".join(inline(x, prefix) for x in para) + "</p>")
+            txt=" ".join(x.strip() for x in para)
+            if txt.startswith(("圖片來源","影片來源","圖說","來源：")) and len(txt)<200:
+                out.append('<p style="text-align:center">' + "<br>\n".join(inline(x, prefix) for x in para) + "</p>")
+            elif txt.startswith("資料來源"):
+                parts=[x.strip() for x in txt.replace("、","\n").splitlines() if x.strip()]
+                out.append("<p>" + "<br>\n".join(inline(x, prefix) for x in parts) + "</p>")
+            else:
+                out.append("<p>" + "<br>\n".join(inline(x, prefix) for x in para) + "</p>")
             para.clear()
 
     def flush_list():
@@ -370,7 +377,7 @@ ul.posts .meta{color:var(--muted);font-size:.85rem;margin-left:8px;white-space:n
 .searchbox{width:100%;padding:12px 14px;font-size:1rem;border:1px solid var(--border);border-radius:8px}
 #search-results{margin-top:12px}
 article .meta{color:var(--muted);font-size:.9rem;margin-bottom:20px}
-article img{max-width:66.666%;height:auto;display:block;margin:16px auto;border-radius:6px}
+article{font-size:.666rem}article img,article video{max-width:66.666%;max-height:82.5vh;width:auto;height:auto;display:block;margin:16px auto;border-radius:6px;object-fit:contain}article iframe{display:block;margin:16px auto}
 figure{margin:16px 0}
 blockquote{border-left:4px solid var(--border);margin:16px 0;padding:4px 16px;color:var(--muted)}
 pre{background:var(--card);padding:14px;border-radius:8px;overflow-x:auto}
