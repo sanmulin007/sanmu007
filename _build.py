@@ -657,6 +657,10 @@ def build():
     # 未填者同日以編號小者優先（維持歷史文章既有順序）
     articles.sort(key=lambda a: (a["sort"], a["num"]), reverse=False)
     articles.sort(key=lambda a: a["sort"], reverse=True)
+    for _id,_t,_d in [("4045787538","上課檔案下載","2025-03-13"),("4043995345","ERP證照資料","2020-05-07"),("4043296484","個人使用資料","2016-09-19"),("4042564193","採購管理參考檔案","2015-10-21"),("4039937879","SOLE 檔案","2013-11-18"),("2026122801","ERP練習考場-基礎模組","2026-12-28")]:
+        if not any(a["id"]==_id for a in articles):
+            articles.append({"id":_id,"title":_t,"date":_d,"year":_d[:4],"category":"教學筆記與證照資源","tags":["教學與證照考場"],"status":"密碼保護","body":"","pinned":False,"sort":_d,"num":0})
+    articles.sort(key=lambda a: a["sort"], reverse=True)
 
     preserved={}
     for fp in (BASE/"posts").glob("*.html"):
@@ -688,7 +692,7 @@ def build():
             # 例外：「證照資源」標籤頁只顯示密碼文章
             if a["status"] == "成功" and t != "證照資源":
                 by_tag[t].append(a)
-            elif a["status"] == "密碼保護" and t == "證照資源":
+            elif a["status"] == "密碼保護" and t in ("證照資源","教學與證照考場"):
                 by_tag[t].append(a)
     status_count = Counter(a["status"] for a in articles)
 
