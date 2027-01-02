@@ -195,7 +195,7 @@ def inline(text: str, prefix: str = "") -> str:
     """處理行內格式。輸入為原始文字，先跳脫 HTML 再套用 Markdown 語法。
     prefix 為目前頁面到網站根目錄的相對路徑（文章頁在 posts/ 下用 "../"，
     根目錄頁面用 ""），用來把本地圖片路徑 images/… 接正確。"""
-    if text.strip().startswith("<video"):
+    if text.strip().startswith(("<video", "<img")):
         return text.strip()
     s = html.escape(text, quote=False)
     # 圖片 ![alt](url)
