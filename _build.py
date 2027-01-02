@@ -377,7 +377,7 @@ ul.posts .meta{color:var(--muted);font-size:.85rem;margin-left:8px;white-space:n
 .searchbox{width:100%;padding:12px 14px;font-size:1rem;border:1px solid var(--border);border-radius:8px}
 #search-results{margin-top:12px}
 article .meta{color:var(--muted);font-size:.9rem;margin-bottom:20px}
-article{font-size:.666rem}article img,article video{max-width:66.666%;max-height:82.5vh;width:auto;height:auto;display:block;margin:16px auto;border-radius:6px;object-fit:contain}article iframe{display:block;margin:16px auto}
+article{font-size:1rem}article img,article video{max-width:66.666%;max-height:82.5vh;width:auto;height:auto;display:block;margin:16px auto;border-radius:6px;object-fit:contain}article iframe{display:block;margin:16px auto}
 figure{margin:16px 0}
 blockquote{border-left:4px solid var(--border);margin:16px 0;padding:4px 16px;color:var(--muted)}
 pre{background:var(--card);padding:14px;border-radius:8px;overflow-x:auto}
