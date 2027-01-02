@@ -138,7 +138,7 @@ def parse_article(path: Path) -> dict:
                     meta[k.strip()] = v.strip()
             body = text[end + 4:].lstrip("\n")
     if "title" in meta:
-        meta={"編號":meta.get("編號","999"),"標題":meta.get("title",""),"日期":meta.get("date","")[:10],"個人分類":meta.get("category",""),"備份狀態":"成功","標籤":meta.get("tags","").strip("[]").replace("'","").replace('"',"").replace(",", "、"),"置頂":"是" if meta.get("pinned")=="true" else ""}
+        meta={"編號":meta.get("編號","999"),"標題":meta.get("title","").strip(chr(34)),"日期":meta.get("date","")[:10],"個人分類":meta.get("category","").strip(chr(34)),"備份狀態":"成功","標籤":meta.get("tags","").strip("[]").replace("'","").replace('"',"").replace(",", "、"),"置頂":"是" if meta.get("pinned")=="true" else ""}
     # 文章 ID：優先取檔名後段，其次原始 URL 最後一段
     m = re.search(r"(?:_|^)(\d+)\.md$", path.name)
     article_id = m.group(1) if m else meta.get("原始URL", "").rstrip("/").split("/")[-1]
