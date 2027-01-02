@@ -14,6 +14,6 @@ collections:
       - {label: "標題", name: "title", widget: "string"}
       - {label: "日期", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false}
       - {label: "分類", name: "category", widget: "select", options: ["AI與智慧物流科技","倉儲運輸與供應鏈管理","國際物流與港埠貿易","電商流通與零售創新","產業政策與永續趨勢","職涯發展與求職訓練","教學筆記與證照資源","投資理財與生活隨筆"]}
-      - {label: "標籤", name: "tags", widget: "list", required: false}
+      - {label: "標籤", name: "tags", widget: "select", multiple: true, required: false, options: ['AI與機器人', '倉儲自動化', '自駕與無人機', '物聯網與RFID', '數位轉型與數據', '行動支付與金融科技', '最後一哩與宅配', '物流地產與園區', '海運與港埠', '空運與航空城', '自貿港與通關', '供應鏈管理', '電商與全通路', '跨境電商與兩岸物流', '零售通路與行銷', '冷鏈與生鮮食安', '專業物流案例', '企業個案剖析', '產業政策與經貿', 'ESG與綠色永續', '職涯轉型與職訓', '徵才與勞動權益', '教學與證照考場', '投資理財與人生思辨']}
       - {label: "置頂", name: "pinned", widget: "boolean", default: false, required: false}
       - {label: "內文", name: "body", widget: "markdown"}
